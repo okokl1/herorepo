@@ -1,0 +1,338 @@
+:root{
+      /* โทนสีหลัก — ปรับเฉดแดงได้ตามต้องการ */
+      --brand-red: #c8102e;          /* สีแดงหลักของหัวเว็บ/ปุ่ม */
+      --brand-red-dark: #a60e27;     /* โฮเวอร์/กด */
+      --brand-white: #ffffff;        /* พื้นหลังหลัก */
+      --text-main: #222222;          /* สีตัวอักษรหลัก */
+      --text-muted: #666666;         /* สีตัวอักษรรอง */
+      --card-bg: #ffffff;            /* สีพื้นการ์ด */
+      --card-border: #e7e7e7;        /* เส้นขอบการ์ด */
+      --input-bg: #ffffff;           /* สีพื้นกล่องข้อความ */
+      --input-border: #d9d9d9;       /* สีเส้นขอบกล่องข้อความ */
+      --input-focus: var(--brand-red); /* สีขอบเมื่อโฟกัส */
+      --pill-bg: #fde9ec;            /* พื้นหลัง badge/pill อ่อน */
+      --pill-text: var(--brand-red); /* สีตัวอักษร badge/pill */
+
+      /* ฟอนต์และขนาด—ปรับได้ตามต้องการ (ทุกที่ในแอปอ้างอิงจากตรงนี้) */
+      --font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      --text-base: 16px;    /* ขนาดตัวอักษรฐาน */
+      --text-sm: 14px;      /* ตัวอักษรเล็ก */
+      --text-lg: 18px;      /* ตัวอักษรใหญ่ */
+      --text-xl: 20px;      /* หัวข้อ/ไตเติล */
+      --radius-md: 12px;    /* มุมโค้งการ์ด/อินพุต */
+      --radius-lg: 20px;    /* มุมโค้งใหญ่ (เฮดเดอร์/ปุ่ม) */
+      --spacing: 12px;      /* ระยะห่างพื้นฐานของระบบ */
+      --shadow-soft: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--brand-white);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      font-size: var(--text-base);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ===== Header bar (สีแดง + โลโก้) ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--brand-red);
+      color: #fff;
+      padding: calc(var(--spacing) * 1.25) var(--spacing);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing);
+      box-shadow: var(--shadow-soft);
+    }
+    .app-header .logo {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: 0 0 auto;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+    .app-header .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .app-title { font-size: var(--text-xl); font-weight: 700; line-height: 1.1; }
+    .app-subtitle { font-size: var(--text-sm); opacity: 0.9; }
+
+    /* ===== Container & Cards ===== */
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: calc(var(--spacing) * 1.5) var(--spacing) calc(var(--spacing) * 2.5);
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      padding: calc(var(--spacing) * 1.25);
+      margin-bottom: calc(var(--spacing) * 1.25);
+    }
+    .card-title {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      margin-bottom: var(--spacing);
+    }
+
+    /* ===== Form controls (กล่องข้อความ/ปุ่ม) =====
+       🛠 ปรับขนาด อินพุต และสีขอบได้ง่าย ๆ จากตัวแปรด้านบน */
+    .form-row { display: grid; gap: var(--spacing); }
+    .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+    .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 680px) {
+      .form-row.cols-2, .form-row.cols-3 { grid-template-columns: 1fr; }
+    }
+    .form-field label {
+      display: block;
+      font-size: var(--text-sm);
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+    .input, select {
+      width: 100%;
+      border: 1.2px solid var(--input-border);
+      background: var(--input-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;              /* 🛠 ปรับความสูง-ใหญ่ของกล่องข้อความ */
+      font-size: var(--text-base);     /* 🛠 ปรับขนาดตัวอักษรในกล่องข้อความ */
+      color: var(--text-main);         /* 🛠 สีตัวอักษรในกล่องข้อความ */
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input:focus, select:focus {
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(200,16,46,0.12);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 44px; padding: 0 16px;
+      border: 0; border-radius: var(--radius-lg);
+      background: var(--brand-red); color: #fff;
+      font-weight: 700; font-size: var(--text-base); text-decoration: none;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform .04s ease, background .15s ease;
+    }
+    .btn:hover { background: var(--brand-red-dark); }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary {
+      background: #fff; color: var(--brand-red);
+      border: 1.2px solid var(--brand-red);
+    }
+
+    /* ===== Badges / pills ===== */
+    .pill {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    /* ===== Student list ===== */
+    .list-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacing); margin-bottom: var(--spacing);
+      flex-wrap: wrap;
+    }
+    .student-card {
+      display: grid; grid-template-columns: 88px 1fr; gap: var(--spacing);
+    }
+    @media (max-width: 420px) {
+      .student-card { grid-template-columns: 72px 1fr; }
+    }
+    .avatar {
+      width: 100%; height: 88px;
+      background: #f4f4f4; border-radius: var(--radius-md);
+      overflow: hidden; border: 1px solid var(--card-border);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .student-name { font-size: var(--text-lg); font-weight: 800; line-height: 1.2; }
+    .student-sub { color: var(--text-muted); font-size: var(--text-sm); }
+    .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+    /* ===== details (collapsible) ===== */
+    .details {
+      margin-top: 10px; border-top: 1px dashed var(--card-border); padding-top: 10px;
+      display: none;
+    }
+    .details.open { display: block; }
+    .detail-grid {
+      display: grid; gap: 8px; grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 520px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+    .kv { display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
+    .kv .k { color: var(--text-muted); font-size: var(--text-sm); }
+    .kv .v { font-weight: 600; }
+
+    /* ===== Loading Overlay ===== */
+    .loading {
+      position: fixed; inset: 0; background: rgba(255,255,255,0.8);
+      z-index: 1000; display: none; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+    }
+    .loading.show { display: flex; }
+    .spinner {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 4px solid rgba(200,16,46,0.18);
+      border-top-color: var(--brand-red);
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Helper classes ===== */
+    .mt-0 { margin-top: 0; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-0 { margin-bottom: 0; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+    .mb-3 { margin-bottom: 18px; }
+    .row { display: flex; gap: var(--spacing); flex-wrap: wrap; }
+    .grow { flex: 1 1 auto; }
+    .center { text-align: center; }
+    .right { text-align: right; }
+    .muted { color: var(--text-muted); }
+
+
+
+
+/* ===== Image Modal (Lightbox) ===== */
+.img-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,.78);
+  z-index: 2000; display: none; align-items: center; justify-content: center;
+}
+.img-modal.show { display: flex; }
+.img-modal-inner {
+  position: relative; max-width: 95vw; max-height: 90vh;
+  display: flex; align-items: center; justify-content: center;
+}
+.img-modal img {
+  max-width: 95vw; max-height: 90vh; border-radius: 10px; background: #111;
+}
+.img-modal .toolbar {
+  position: absolute; top: -44px; right: 0; display: flex; gap: 8px;
+}
+.img-btn {
+  background: #fff; color: var(--brand-red); border: 0; border-radius: 999px;
+  padding: 6px 12px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-soft);
+}
+.img-btn:active { transform: translateY(1px); }
+
+/* Lazy image placeholder (ป้องกัน layout shift) */
+.lazy-img { background: #f1f1f1; }
+
+
+
+
+
+
+/* ===== Section title for grouped details ===== */
+.section-title{
+  font-size: var(--text-lg);
+  font-weight: 800;
+  margin: 14px 0 8px;
+  padding-top: 6px;
+  color: var(--brand-red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before{
+  content: "";
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--brand-red);
+  opacity: .25;
+}
+
+
+
+
+
+
+/* ======================= PRINT STYLES (A4, compact) ======================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  /* แก้หลัก: ซ่อนพาร์ตอื่น “ออกจากเลย์เอาต์” เหลือเพียง #printArea */
+  body > :not(#printArea) { 
+    display: none !important;   /* แทน visibility:hidden */
+  }
+  #printArea { 
+    display: block !important; 
+    position: static !important;
+  }
+
+  /* ปรับสภาพแวดล้อมพิมพ์ ให้ไม่เกิดหน้าว่าง */
+  html, body { 
+    height: auto !important; 
+    overflow: visible !important; 
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact;
+  }
+
+  /* ฟอนต์/ช่องไฟแบบบีบอัด – ปรับได้ตามต้องการ */
+  #printArea {
+    font-size: 9pt;
+    line-height: 1.25;
+    color: #000;
+    break-after: auto;               /* กันการขึ้นหน้าถัดไปแบบฟรีๆ */
+    page-break-after: auto;
+  }
+
+  .print-head {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .print-head .logo {
+    width: 54px; height: 54px; border-radius: 50%; overflow: hidden; border: 1px solid #bbb;
+  }
+  .print-head .logo img { width: 100%; height: 100%; object-fit: cover; }
+  .print-title { font-weight: 800; font-size: 12pt; line-height: 1.1; }
+  .print-sub { color: #444; font-size: 9pt; }
+
+  .print-meta {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 4px 8px; margin: 6px 0 8px;
+  }
+  .print-meta .kv { display: grid; grid-template-columns: 98px 1fr; gap: 4px; }
+
+  .print-columns { column-count: 2; column-gap: 10mm; }
+  .print-section { break-inside: avoid; margin: 0 0 6px; }
+  .print-section-title { font-weight: 800; font-size: 10pt; margin: 6px 0 4px; color: #000; }
+
+  .print-table { width: 100%; border-collapse: collapse; }
+  .print-table tr { break-inside: avoid; }
+  .print-table th, .print-table td {
+    border: 0.6px solid #bfbfbf;
+    padding: 2px 4px;
+    vertical-align: top;
+    font-size: 8.5pt;
+  }
+  .print-table th { width: 40%; font-weight: 700; background: #f3f3f3; }
+
+  .img-thumb { width: 38mm; height: 28mm; object-fit: cover; border: 0.6px solid #bbb; border-radius: 4px; }
+
+  .print-footer {
+    margin-top: 6px; font-size: 8pt; color: #555; display: flex; justify-content: space-between;
+  }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero Obec Care for Teachers</title>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<!-- ========================= Header ========================= -->
+  <header class="app-header">
+    <div class="logo">
+      <!-- โลโก้โรงเรียน (แก้ URL ได้) -->
+      <img src="https://lh3.googleusercontent.com/d/1PY3-yFweflSKXfDU61gdra4o-AApf_nU" alt="School Logo">
+    </div>
+    <div>
+      <div class="app-title">Hero Obec Care for Teachers</div>
+      <div class="app-subtitle">โรงเรียนสิงห์บุรี</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== Login Card ====================== -->
+    <section id="loginCard" class="card">
+      <div class="card-title">เข้าสู่ระบบสำหรับครูผู้สอน</div>
+      <div class="form-row cols-2">
+        <div class="form-field">
+          <label for="idCard">เลขประจำตัวประชาชน</label>
+          <!-- 🛠 ปรับขนาด/สีตัวอักษร/สีขอบได้จากตัวแปร CSS -->
+          <input id="idCard" class="input" type="tel" inputmode="numeric" placeholder="กรอกเลขประจำตัวประชาชน 13 หลัก">
+        </div>
+        <div class="form-field">
+          <label for="phone">เบอร์โทรศัพท์</label>
+          <input id="phone" class="input" type="tel" inputmode="numeric" placeholder="กรอกเบอร์โทรศัพท์">
+        </div>
+      </div>
+      <div class="row mt-2">
+        <button id="btnLogin" class="btn grow">เข้าสู่ระบบ</button>
+      </div>
+      <div id="loginMsg" class="mt-1 muted"></div>
+    </section>
+
+    <!-- ===================== Filters Card ====================== -->
+    <section id="filterCard" class="card" style="display:none;">
+      <div class="card-title">ยินดีต้อนรับคุณครู <span id="welcomeName" class="pill">-</span></div>
+
+      <div class="form-row cols-3">
+        <div class="form-field">
+          <label for="classLevel">ชั้น</label>
+          <select id="classLevel">
+            <option value="">ทั้งหมด</option>
+            <!-- จะถูกเติมจาก getFilterOptions() -->
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="room">ห้อง</label>
+          <select id="room">
+            <option value="">ทั้งหมด</option>
+            <!-- จะถูกเติมจาก getFilterOptions() -->
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="search">ค้นหา (บางส่วนของชื่อ/นามสกุล/ชื่อเล่น)</label>
+          <input id="search" class="input" type="text" placeholder="เช่น กชกร / มณี / โบ๊ท">
+        </div>
+      </div>
+
+      <div class="row mt-2">
+        <button id="btnApply" class="btn grow">เรียกดูข้อมูล</button>
+        <button id="btnClear" class="btn secondary">ล้างตัวกรอง</button>
+        <button id="btnLogout" class="btn secondary">ออกจากระบบ</button>
+      </div>
+    </section>
+
+    <!-- ===================== Result List ====================== -->
+    <section id="resultSection" style="display:none;">
+      <div class="list-meta">
+        <div id="resultInfo" class="pill">0 รายการ</div>
+        <div class="muted">แตะ “รายละเอียด” เพื่อดูข้อมูลเชิงลึก/รูปภาพ</div>
+      </div>
+      <div id="resultList"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== Loading Overlay ===================== -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <div>กำลังโหลดข้อมูล กรุณารอสักครู่…</div>
+  </div>
+
+
+
+<!-- ===================== Print-only Container ===================== -->
+<!-- พื้นที่นี้จะถูกเติมข้อมูลรายบุคคลเมื่อกดปุ่ม "พิมพ์" และจะแสดงเฉพาะตอนสั่งพิมพ์ -->
+<div id="printArea" style="display:none;"></div>
+
+
+
+
+
+
+<!-- ===== Image Lightbox (click-to-zoom) ===== -->
+<div id="imgModal" class="img-modal" role="dialog" aria-label="image viewer">
+  <div class="img-modal-inner">
+    <img id="imgModalImg" alt="image preview" />
+    <div class="toolbar">
+      <button id="imgDownload" class="img-btn" title="บันทึกรูป">ดาวน์โหลด</button>
+      <button id="imgClose" class="img-btn" title="ปิด">ปิด</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+  <!-- ========================= SCRIPTS ========================= -->
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
